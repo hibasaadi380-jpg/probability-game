@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة متساوية الاحتمالات</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eaf3ff;
+  text-align: center;
+  padding: 20px;
+  color: #153b67;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px auto;
+  border-radius: 18px;
+  max-width: 500px;
+}
+button {
+  background: #2463a6;
+  color: white;
+  border: none;
+  padding: 13px;
+  margin: 5px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+#dice { font-size: 70px; margin: 15px; }
+</style>
+</head>
+<body>
+
+<h1>🎲 لعبة متساوية الاحتمالات</h1>
+<p>اكتشف عالم الاحتمالات من خلال اللعب!</p>
+
+<div class="card">
+<h2>التجربة الأولى: رمي حجر النرد</h2>
+<p>ما احتمال ظهور الرقم 4؟</p>
+<button onclick="showAnswer()">إظهار الإجابة</button>
+<p id="answer"></p>
+</div>
+
+<div class="card">
+<h2>🎲 جرب بنفسك</h2>
+<div id="dice">⚀</div>
+<button onclick="roll()">ارمِ حجر النرد</button>
+<p>عدد الرميات: <span id="total">0</span></p>
+<p>عدد مرات ظهور 4: <span id="four">0</span></p>
+</div>
+
+<div class="card">
+<h2>اختبر معلوماتك</h2>
+<p>ما احتمال ظهور عدد زوجي؟</p>
+<button onclick="check(false)">1/6</button>
+<button onclick="check(true)">1/2</button>
+<button onclick="check(false)">4/6</button>
+<p id="result"></p>
+</div>
+
+<script>
+let total = 0;
+let four = 0;
+let faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+
+function showAnswer() {
+ document.getElementById("answer").innerHTML =
+ "الاحتمال = 1/6";
+}
+
+function roll() {
+ let n = Math.floor(Math.random()*6)+1;
+ total++;
+ if(n===4) four++;
+ document.getElementById("dice").innerHTML=faces[n-1];
+ document.getElementById("total").innerHTML=total;
+ document.getElementById("four").innerHTML=four;
+}
+
+function check(correct) {
+ document.getElementById("result").innerHTML =
+ correct ? "أحسنت! إجابة صحيحة 🎉" :
+ "حاول مرة أخرى!";
+}
+</script>
+
+</body>
+</html>
